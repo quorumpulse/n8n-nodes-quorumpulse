@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-quorumpulse",
+  "version": "0.1.0",
+  "description": "Official QuorumPulse n8n community node — safe Web-to-Markdown reader, sub-10ms prompt-injection & PII firewall, 56-provider silent AI outage probes, live LLM pricing, and runaway loop circuit breaker (usable as an AI Agent Tool).",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "ai-agent",
+    "prompt-injection",
+    "web-scraper",
+    "markdown",
+    "llm-failover",
+    "uptime",
+    "quorumpulse"
+  ],
+  "license": "MIT",
+  "homepage": "https://quorumpulse.com/n8n",
+  "author": {
+    "name": "QuorumPulse",
+    "email": "hello@quorumpulse.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quorumpulse/n8n-nodes-quorumpulse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/quorumpulse/n8n-nodes-quorumpulse/issues"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs');fs.copyFileSync('nodes/QuorumPulse/quorumpulse.svg','dist/nodes/QuorumPulse/quorumpulse.svg');fs.copyFileSync('nodes/QuorumPulse/QuorumPulse.node.json','dist/nodes/QuorumPulse/QuorumPulse.node.json');\"",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/QuorumPulseApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/QuorumPulse/QuorumPulse.node.js"
+    ]
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.80.0",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "node": "n8n-nodes-quorumpulse.quorumPulse",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": ["AI", "Development", "Utility"],
+  "subcategories": {
+    "AI": ["Root Nodes", "Tools"]
+  },
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://quorumpulse.com/n8n"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://quorumpulse.com/n8n"
+      }
+    ]
+  }
+}
