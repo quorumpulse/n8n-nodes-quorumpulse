@@ -47,8 +47,8 @@ export class QuorumPulse implements INodeType {
 								method: 'GET',
 								url: '/api/v1/stack-health',
 								qs: {
-									providers: '={{$parameter["providers"] || undefined}}',
-									category: '={{$parameter["providers"] ? undefined : $parameter["category"]}}',
+									providers: '={{String($parameter["providers"] || "").trim() || undefined}}',
+									category: '={{String($parameter["providers"] || "").trim() ? undefined : $parameter["category"]}}',
 								},
 							},
 						},
@@ -83,7 +83,7 @@ export class QuorumPulse implements INodeType {
 								body: {
 									session_id: '={{$parameter["sessionId"]}}',
 									tool_name: '={{$parameter["toolName"]}}',
-									provider: '={{$parameter["provider"] || undefined}}',
+									provider: '={{String($parameter["provider"] || "").trim().toLowerCase() || undefined}}',
 									max_identical_calls: '={{$parameter["maxIdenticalCalls"]}}',
 									max_calls_per_minute: '={{$parameter["maxCallsPerMinute"]}}',
 								},
@@ -243,6 +243,7 @@ export class QuorumPulse implements INodeType {
 					{ name: 'Communications', value: 'comms' },
 					{ name: 'Data & Auth', value: 'data' },
 					{ name: 'DevOps', value: 'devops' },
+					{ name: 'Gaming', value: 'gaming' },
 				],
 				default: 'ai',
 				description: 'Used when Providers field is empty',
@@ -292,7 +293,7 @@ export class QuorumPulse implements INodeType {
 				name: 'sessionId',
 				type: 'string',
 				required: true,
-				default: '={{$execution.id}}',
+				default: '=n8n-{{$execution.id}}',
 				description: 'Unique workflow execution or agent session identifier',
 				displayOptions: {
 					show: {

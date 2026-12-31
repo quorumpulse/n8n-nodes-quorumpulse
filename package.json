@@ -26,7 +26,6 @@
   "bugs": {
     "url": "https://github.com/quorumpulse/n8n-nodes-quorumpulse/issues"
   },
-  "main": "index.js",
   "scripts": {
     "build": "tsc && node -e \"const fs=require('fs');fs.copyFileSync('nodes/QuorumPulse/quorumpulse.svg','dist/nodes/QuorumPulse/quorumpulse.svg');fs.copyFileSync('nodes/QuorumPulse/QuorumPulse.node.json','dist/nodes/QuorumPulse/QuorumPulse.node.json');\"",
     "dev": "tsc --watch",
